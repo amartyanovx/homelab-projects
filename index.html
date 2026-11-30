@@ -99,8 +99,6 @@
 
     .card__link:hover { text-decoration: underline; }
 
-    .card__private { color: var(--fg); }
-
     .card__purpose {
       display: -webkit-box;
       -webkit-line-clamp: 3;
@@ -139,7 +137,7 @@
   <main class="page">
     <header class="page__header">
       <h1 class="page__title">Homelab Projects</h1>
-      <p class="page__meta">amartyanovx · repositories: 5 · updated 2026-11-23</p>
+      <p class="page__meta">amartyanovx · repositories: 6 · updated 2026-11-30</p>
     </header>
 
     <section class="cards">
@@ -151,7 +149,52 @@
         </div>
         <div class="card__field">
           <span class="card__label">Purpose</span>
-          <p class="card__purpose">Локальная мультиагентная система состязательной экспертизы идей на базе DeepSeek Harness (DSH Desktop).</p>
+          <p class="card__purpose">AI Tribunal v1 — экспериментальная локальная мультиагентная система состязательной экспертизы с независимыми ролями Прокурора, Адвоката, Судьи, Архитектора и Аудитора. Для проверки практической ценности проведены два сравнительных испытания: техническая экспертиза архитектуры AI-reviewer с известными недостатками и стратегическое решение о запуске AI-продукта в условиях финансовых, технических и…</p>
+        </div>
+        <div class="card__field card__field--result">
+          <span class="card__label">Result</span>
+          <span class="card__result">WIP</span>
+        </div>
+      </article>
+      <article class="card">
+        <h2 class="card__title">amartyanovx</h2>
+        <div class="card__field">
+          <span class="card__label">Repository</span>
+          <a class="card__link" href="https://github.com/amartyanovx/amartyanovx">amartyanovx/amartyanovx</a>
+        </div>
+        <div class="card__field">
+          <span class="card__label">Purpose</span>
+          <p class="card__purpose">I&#39;m a software engineer, mostly coming from a frontend and software architecture background.</p>
+        </div>
+        <div class="card__field card__field--result">
+          <span class="card__label">Result</span>
+          <span class="card__result">WIP</span>
+        </div>
+      </article>
+      <article class="card">
+        <h2 class="card__title">angular-v22-zoneless-ssr-lab</h2>
+        <div class="card__field">
+          <span class="card__label">Repository</span>
+          <a class="card__link" href="https://github.com/amartyanovx/angular-v22-zoneless-ssr-lab">amartyanovx/angular-v22-zoneless-ssr-lab</a>
+        </div>
+        <div class="card__field">
+          <span class="card__label">Purpose</span>
+          <p class="card__purpose">Playground for Angular 22 with zoneless change detection, server-side rendering, standalone components, Signal Forms, SCSS, Vitest and Oxlint as the only linter.</p>
+        </div>
+        <div class="card__field card__field--result">
+          <span class="card__label">Result</span>
+          <span class="card__result">WIP</span>
+        </div>
+      </article>
+      <article class="card">
+        <h2 class="card__title">approvalflow</h2>
+        <div class="card__field">
+          <span class="card__label">Repository</span>
+          <a class="card__link" href="https://github.com/amartyanovx/approvalflow">amartyanovx/approvalflow</a>
+        </div>
+        <div class="card__field">
+          <span class="card__label">Purpose</span>
+          <p class="card__purpose">Durable, event-sourced workflow runtime for a multi-step expense approval: an employee requests an expense, a manager approves it, finance checks the limit, and the system pays out. Every transition is a persisted event, every action is gated by a Cedar policy, and a crash mid-run resumes without losing steps or double-paying.</p>
         </div>
         <div class="card__field card__field--result">
           <span class="card__label">Result</span>
@@ -174,44 +217,14 @@
         </div>
       </article>
       <article class="card">
-        <h2 class="card__title">development-harness</h2>
+        <h2 class="card__title">ordo-profectus</h2>
         <div class="card__field">
           <span class="card__label">Repository</span>
-          <span class="card__private">Private</span>
+          <a class="card__link" href="https://github.com/amartyanovx/ordo-profectus">amartyanovx/ordo-profectus</a>
         </div>
         <div class="card__field">
           <span class="card__label">Purpose</span>
-          <p class="card__purpose">Архитектура harness и устройство его слоёв. Принятые конвенции и требования к шаблонам. Руководства по развитию harness и проверкам.</p>
-        </div>
-        <div class="card__field card__field--result">
-          <span class="card__label">Result</span>
-          <span class="card__result">WIP</span>
-        </div>
-      </article>
-      <article class="card">
-        <h2 class="card__title">knowledge-hub</h2>
-        <div class="card__field">
-          <span class="card__label">Repository</span>
-          <span class="card__private">Private</span>
-        </div>
-        <div class="card__field">
-          <span class="card__label">Purpose</span>
-          <p class="card__purpose">Knowledge Hub — система обработки и поиска документов. Реализован первый рабочий модуль: загрузка TXT/MD-документов, хранение в PostgreSQL, список и просмотр, полнотекстовый поиск средствами PostgreSQL (native FTS, без embeddings и внешних сервисов).</p>
-        </div>
-        <div class="card__field card__field--result">
-          <span class="card__label">Result</span>
-          <span class="card__result">WIP</span>
-        </div>
-      </article>
-      <article class="card">
-        <h2 class="card__title">taskforge</h2>
-        <div class="card__field">
-          <span class="card__label">Repository</span>
-          <span class="card__private">Private</span>
-        </div>
-        <div class="card__field">
-          <span class="card__label">Purpose</span>
-          <p class="card__purpose">TaskForge — учебный проект системы управления задачами и проектами (Next.js + TypeScript, PostgreSQL, Docker Compose). Реализовано управление задачами: создание, список, подробности, редактирование названия и описания, статусы todo | in_progress | done, удаление с подтверждением. Данные хранятся в PostgreSQL и переживают перезапуск приложения.</p>
+          <p class="card__purpose">Переносимый агентный харнесс для системы профессионального развития, которая сопоставляет изменения технологической среды с профилем и целями пользователя. Репозиторий содержит только общие компоненты и не содержит персональных данных.</p>
         </div>
         <div class="card__field card__field--result">
           <span class="card__label">Result</span>
