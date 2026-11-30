@@ -8,7 +8,8 @@
  *   node generate.js [username]
  *
  * Пользователь: аргумент -> GITHUB_USER -> DEFAULT_USER.
- * Токен (для приватных репозиториев и повышенного лимита API):
+ * Показываются только публичные репозитории.
+ * Токен (для повышенного лимита API):
  *   GITHUB_TOKEN или GH_TOKEN; если их нет — `gh auth token`.
  *
  * Страница: index.html рядом со скриптом (готово для GitHub Pages).
@@ -20,7 +21,6 @@ const { join } = require('node:path');
 
 const DEFAULT_USER = 'amartyanovx';
 const DEFAULT_RESULT = 'WIP';
-const INCLUDE_PRIVATE = true;
 const EXCLUDED_REPOS = ['homelab-projects'];
 const OUTPUT_FILE = join(__dirname, 'index.html');
 const PER_PAGE = 100;
@@ -64,38 +64,18 @@ function describeError(response) {
   return response.statusText || 'неизвестная ошибка';
 }
 
-async function fetchViewer() {
-  if (!token) return '';
-  const response = await githubApi('/user');
-  if (!response.ok) return '';
-  const viewer = await response.json();
-  return viewer.login || '';
-}
-
 function isExcludedRepo(repo) {
   return EXCLUDED_REPOS.some((name) => name.toLowerCase() === repo.name.toLowerCase());
 }
 
 /**
- * Репозитории запрошенного пользователя. Собственный репозиторий страницы
- * (и всё, что перечислено в EXCLUDED_REPOS) в список не попадает.
- * Если токен принадлежит тому же пользователю, используется /user/repos —
- * этот эндпоинт отдаёт и приватные репозитории (при scope `repo`).
- * Для чужого аккаунта доступны только публичные репозитории.
+ * Публичные репозитории запрошенного пользователя. Собственный репозиторий
+ * страницы (и всё, что перечислено в EXCLUDED_REPOS) в список не попадает.
+ * Приватные репозитории не запрашиваются и в вывод не попадают.
  */
 async function fetchRepos() {
-  const viewer = await fetchViewer();
-  const ownAccount = Boolean(viewer) && viewer.toLowerCase() === user.toLowerCase();
-  const visibility = INCLUDE_PRIVATE ? 'all' : 'public';
-  const query = ownAccount
-    ? `/user/repos?affiliation=owner&visibility=${visibility}&sort=full_name&per_page=${PER_PAGE}`
-    : `/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=${PER_PAGE}`;
-
-  console.log(
-    ownAccount
-      ? `Режим: свой аккаунт, приватные репозитории ${INCLUDE_PRIVATE ? 'включены' : 'исключены'}`
-      : 'Режим: только публичные репозитории (токен не от этого аккаунта)',
-  );
+  const query = `/users/${encodeURIComponent(user)}/repos?type=owner&sort=full_name&per_page=${PER_PAGE}`;
+  console.log('Режим: только публичные репозитории');
 
   const repos = [];
   for (let page = 1; page <= MAX_PAGES; page++) {
@@ -112,18 +92,12 @@ async function fetchRepos() {
   if (excluded.length) {
     console.log(`Исключено из списка: ${excluded.map((repo) => repo.name).join(', ')}`);
   }
-  return repos.filter((repo) => !isExcludedRepo(repo));
+  return repos.filter((repo) => !repo.private && !isExcludedRepo(repo));
 }
 
-/**
- * Публичные репозитории идут первыми, приватные — ниже;
- * внутри каждой группы сортировка по имени.
- */
+/** Сортировка по имени. */
 function sortRepos(repos) {
-  return repos.sort((a, b) => {
-    if (a.private !== b.private) return a.private ? 1 : -1;
-    return a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' });
-  });
+  return repos.sort((a, b) => a.name.localeCompare(b.name, 'ru', { sensitivity: 'base' }));
 }
 
 async function fetchReadme(repo) {
@@ -202,9 +176,7 @@ function escapeHtml(value) {
 
 function renderCard({ repo, purpose }) {
   const name = escapeHtml(repo.name);
-  const repository = repo.private
-    ? '<span class="card__private">Private</span>'
-    : `<a class="card__link" href="${escapeHtml(repo.html_url)}">${escapeHtml(repo.full_name)}</a>`;
+  const repository = `<a class="card__link" href="${escapeHtml(repo.html_url)}">${escapeHtml(repo.full_name)}</a>`;
 
   return `      <article class="card">
         <h2 class="card__title">${name}</h2>
@@ -329,8 +301,6 @@ function renderPage(projects) {
     }
 
     .card__link:hover { text-decoration: underline; }
-
-    .card__private { color: var(--fg); }
 
     .card__purpose {
       display: -webkit-box;
