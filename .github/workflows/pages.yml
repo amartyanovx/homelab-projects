@@ -30,18 +30,11 @@ jobs:
 
       - name: Generate page
         env:
-          # HOMELAB_TOKEN — PAT со scope `repo`, если страницу нужно обновлять
-          # в Actions вместе с приватными репозиториями. Без него деплоится
-          # уже закоммиченный index.html (сгенерированный локально).
-          HOMELAB_TOKEN: ${{ secrets.HOMELAB_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.HOMELAB_TOKEN || secrets.GITHUB_TOKEN }}
+          # Токен нужен только для повышенного лимита GitHub API:
+          # страница показывает исключительно публичные репозитории.
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
-        run: |
-          if [ -n "$HOMELAB_TOKEN" ]; then
-            node generate.js
-          else
-            echo "HOMELAB_TOKEN не задан — используется закоммиченный index.html"
-          fi
+        run: node generate.js
 
       - name: Prepare artifact
         run: |
