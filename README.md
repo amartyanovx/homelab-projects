@@ -38,7 +38,8 @@ GITHUB_TOKEN=ghp_xxx node generate.js
 - `DEFAULT_USER` — чей GitHub показывать;
 - `DEFAULT_RESULT` — текст результата в каждой плашке (`WIP`);
 - `EXCLUDED_REPOS` — имена репозиториев, которые не попадают в список
-  (по умолчанию `['homelab-projects']`, чтобы страница не перечисляла сама себя);
+  (по умолчанию `['homelab-projects', 'amartyanovx']`: сама страница и
+  профильный README, чтобы они не перечисляли себя);
 - `MAX_PURPOSE_LENGTH` — предельная длина назначения из README;
 - палитра и стили — в `renderPage()` (CSS-переменные `--bg`, `--fg`, `--link` и т.д.).
 

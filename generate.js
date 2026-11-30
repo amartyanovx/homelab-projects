@@ -21,7 +21,7 @@ const { join } = require('node:path');
 
 const DEFAULT_USER = 'amartyanovx';
 const DEFAULT_RESULT = 'WIP';
-const EXCLUDED_REPOS = ['homelab-projects'];
+const EXCLUDED_REPOS = ['homelab-projects', 'amartyanovx'];
 const OUTPUT_FILE = join(__dirname, 'index.html');
 const PER_PAGE = 100;
 const MAX_PAGES = 10;
